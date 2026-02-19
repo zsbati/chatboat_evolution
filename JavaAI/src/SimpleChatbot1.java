@@ -2,11 +2,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
-public class SimpleChatbot {
+public class SimpleChatbot1 {
 
     private Map<String, String> responses;
 
-    public SimpleChatbot() {
+    public SimpleChatbot1() {
         responses = new HashMap<>();
         initializeResponses();
     }
@@ -40,7 +40,7 @@ public class SimpleChatbot {
     }
 
     public static void main(String[] args) {
-        SimpleChatbot chatbot = new SimpleChatbot();
+        SimpleChatbot1 chatbot = new SimpleChatbot1();
         chatbot.chat();
     }
 }
