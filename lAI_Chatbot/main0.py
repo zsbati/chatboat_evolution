@@ -35,28 +35,49 @@ class SimpleChatbot:
     def fuzzy_match(self, user_input, stored_patterns):
         # Try to find the best match using fuzzy matching
         user_input = user_input.lower()
+        
+        # Clean punctuation from user input
+        import string
+        user_clean = user_input.translate(str.maketrans('', '', string.punctuation))
+        
         best_match = None
         best_score = 0
         
         for pattern in stored_patterns:
             pattern_lower = pattern.lower()
+            pattern_clean = pattern_lower.translate(str.maketrans('', '', string.punctuation))
             
             # Calculate similarity score
             score = 0
             
             # Exact match gets highest score
-            if user_input == pattern_lower:
+            if user_clean == pattern_clean:
                 score = 100
-            # Pattern contains user input or vice versa
-            elif pattern_lower in user_input or user_input in pattern_lower:
-                score = 80
-            # Check for common words
-            elif any(word in pattern_lower for word in user_input.split()) or any(word in user_input for word in pattern_lower.split()):
-                score = 60
-            # Check for partial character match
+            # Check for exact word matches (better than contains)
+            elif user_clean.split() == pattern_clean.split():
+                score = 95
+            # Check for high word overlap (most important)
             else:
-                common_chars = set(user_input) & set(pattern_lower)
-                score = (len(common_chars) / max(len(user_input), len(pattern_lower))) * 40
+                user_words = set(user_clean.split())
+                pattern_words = set(pattern_clean.split())
+                common_words = user_words & pattern_words
+                word_overlap = len(common_words) / max(len(user_words), len(pattern_words))
+                
+                # Prioritize patterns with more word overlap
+                if word_overlap >= 0.7:  # 70%+ word overlap
+                    score = 85
+                elif word_overlap >= 0.5:  # 50%+ word overlap
+                    score = 70
+                # Pattern contains user input or vice versa (lower priority)
+                elif pattern_clean in user_clean or user_clean in pattern_clean:
+                    score = 60
+                # Check for common words (lowest priority)
+                elif any(word in pattern_clean for word in user_clean.split()) or any(word in user_clean for word in pattern_clean.split()):
+                    score = 40
+                # Check for partial character match (very low priority)
+                else:
+                    common_chars = set(user_clean) & set(pattern_clean)
+                    score = (len(common_chars) / max(len(user_clean), len(pattern_clean))) * 20
             
             if score > best_score and score >= 50:  # Minimum threshold
                 best_score = score
@@ -100,7 +121,8 @@ class SimpleChatbot:
             elif emotion == 'tired':
                 return f"{response} Make sure to get some rest!"
             else:
-                return f"{response} (I think you meant '{best_match}')"
+                # Show both the response AND what we thought they meant
+                return f"{response}\n\n(I understood that as: '{best_match}')"
         else:
             # If we don't know how to respond, ask for help
             new_response = input("I don't know how to respond to that. How should I respond? ")
