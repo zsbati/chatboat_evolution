@@ -15,7 +15,7 @@ def show_menu():
     print("1. Version 1 - Basic Chatbot (if/else only)")
     print("2. Version 2 - Emotional Chatbot (+ emotion detection)")
     print("3. Version 3 - Smart Chatbot (+ fuzzy matching)")
-    print("4. Version 4 - Complete AI (all features)")
+    print("4. Version 4 - Conversation memory")
     print("5. Exit")
     print("="*50)
 
@@ -70,7 +70,7 @@ def get_features(version):
         1: "Basic responses, Learning capability",
         2: "Basic responses, Learning, Emotion detection",
         3: "Basic responses, Learning, Emotions, Fuzzy matching",
-        4: "Basic responses, Learning, Emotions, Fuzzy matching (Complete)"
+        4: "Basic responses, Learning, Emotions, Fuzzy matching, Conversation memory"
     }
     return features.get(version, "Unknown")
 

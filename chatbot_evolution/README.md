@@ -74,15 +74,24 @@ python v4_chatbot.py
 
 ---
 
-### Version 4: Complete AI (`v4_chatbot.py`)
-**Features:**
-- ✅ All previous features combined
-- ✅ Complete learning system
-- ✅ Intelligent interpretation display
+### Version 4: AI with Conversation Memory (`v4_chatbot.py`)
+**New Features:**
+- ✅ Conversation memory (remembers last 10 exchanges)
+- ✅ Context-aware responses
+- ✅ References previous conversation
+- ✅ Follow-up question detection
+- ✅ History viewing with timestamps
 
-**AI Concepts:** Machine learning, Natural language understanding
+**AI Concepts:** Context memory, Conversational AI, State management, Temporal reasoning
 
-**This is true AI!**
+**Test it:**
+- "hello" → Normal response (stores in memory)
+- "what did you say?" → Repeats last response with timestamp
+- "tell me more" → References previous topic
+- "history" → Shows recent conversation
+- "and what about..." → Follows up on previous exchange
+
+**This is true conversational AI!**
 
 ## 🧪 Teaching Activities
 
@@ -93,14 +102,14 @@ Have students test the same input across all versions:
 python v1_chatbot.py  # Asks for help
 python v2_chatbot.py  # Asks for help  
 python v3_chatbot.py  # Finds match with explanation
-python v4_chatbot.py  # Same as v3 (complete)
+python v4_chatbot.py  # Remembers conversation context
 ```
 
 ### Activity 2: AI Evolution Timeline
 1. Start with v1 - discuss limitations
 2. Add v2 - discuss emotional intelligence
 3. Add v3 - discuss pattern recognition
-4. Add v4 - discuss complete AI systems
+4. Add v4 - discuss conversational memory and context
 
 ### Activity 3: Code Analysis
 Students examine each version to understand:
@@ -119,14 +128,16 @@ Students examine each version to understand:
 | Pattern Matching | v3 | Finds similar inputs |
 | Fuzzy Logic | v3 | Handles uncertainty |
 | Similarity Scoring | v3 | Measures text similarity |
-| Machine Learning | v1-v4 | Learns from user input |
+| Context Memory | v4 | Remembers conversation history |
+| Conversational AI | v4 | Maintains context across exchanges |
+| State Management | v4 | Tracks conversation state |
 
 ## 📝 Student Questions for Discussion
 
 1. **Version 1:** Why is this called "AI" and not just a program?
 2. **Version 2:** How does emotion detection make the bot more "human"?
 3. **Version 3:** Why is fuzzy matching important for real-world AI?
-4. **Version 4:** Is this "true AI"? What would make it even smarter?
+4. **Version 4:** How does conversation memory make the AI more "intelligent"? What are the limitations of this approach?
 
 ## 🔧 Technical Details
 
