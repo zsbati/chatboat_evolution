@@ -1,0 +1,52 @@
+{
+  "history": [
+    {
+      "timestamp": "16:29:29",
+      "user": "hi. whatever.",
+      "bot": "Hello! How can I help you today?\n\n(I understood that as: 'hi')"
+    },
+    {
+      "timestamp": "16:30:07",
+      "user": "give me a suggestion.",
+      "bot": "Thanks for teaching me! I'll remember that."
+    },
+    {
+      "timestamp": "16:30:14",
+      "user": "what are you?",
+      "bot": "And AI application, the simplest one."
+    },
+    {
+      "timestamp": "16:30:18",
+      "user": "thanks.",
+      "bot": "You are welcome."
+    },
+    {
+      "timestamp": "16:30:29",
+      "user": "what's your name?",
+      "bot": "simple chatbot"
+    },
+    {
+      "timestamp": "16:30:40",
+      "user": "can you repeat it?",
+      "bot": "I said: 'simple chatbot' (from 16:30:29)"
+    },
+    {
+      "timestamp": "16:30:51",
+      "user": "understood. thanks.",
+      "bot": "You are welcome.\n\n(I understood that as: 'thanks.')"
+    }
+  ],
+  "scores": {},
+  "topics": [
+    {
+      "topic": "identity",
+      "timestamp": "16:30:14",
+      "user_input": "what are you?"
+    },
+    {
+      "topic": "name",
+      "timestamp": "16:30:29",
+      "user_input": "what's your name?"
+    }
+  ]
+}

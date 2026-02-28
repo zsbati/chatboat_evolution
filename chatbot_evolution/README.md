@@ -91,7 +91,27 @@ python v4_chatbot.py
 - "history" → Shows recent conversation
 - "and what about..." → Follows up on previous exchange
 
-**This is true conversational AI!**
+# Version 5: Advanced AI with Persistent Memory & Analytics (`v5_chatbot.py`)
+**New Features:**
+- ✅ Persistent conversation memory (saves to JSON file)
+- ✅ Response ranking (learns which responses work best)
+- ✅ Topic tracking (identifies conversation themes)
+- ✅ Conversation analytics (usage statistics)
+- ✅ Response rating system (user feedback integration)
+- ✅ Enhanced context detection (more sophisticated patterns)
+- ✅ Automatic saving (preserves across sessions)
+
+**AI Concepts:** Persistent storage, Machine learning, Analytics, User feedback loops, Topic modeling
+
+**Test it:**
+- "hello" → Normal response (saves to file)
+- "analytics" → Shows conversation statistics
+- "rate good" → Rates last response positively
+- "history" → Shows persistent conversation history
+- "what do you mean?" → Enhanced contextual response
+- Restart program → Memory persists from previous session
+
+**This is production-ready conversational AI!**
 
 ## 🧪 Teaching Activities
 
@@ -103,6 +123,7 @@ python v1_chatbot.py  # Asks for help
 python v2_chatbot.py  # Asks for help  
 python v3_chatbot.py  # Finds match with explanation
 python v4_chatbot.py  # Remembers conversation context
+python v5_chatbot.py  # Persistent memory + analytics
 ```
 
 ### Activity 2: AI Evolution Timeline
@@ -110,6 +131,7 @@ python v4_chatbot.py  # Remembers conversation context
 2. Add v2 - discuss emotional intelligence
 3. Add v3 - discuss pattern recognition
 4. Add v4 - discuss conversational memory and context
+5. Add v5 - discuss persistent storage and analytics
 
 ### Activity 3: Code Analysis
 Students examine each version to understand:
@@ -130,7 +152,11 @@ Students examine each version to understand:
 | Similarity Scoring | v3 | Measures text similarity |
 | Context Memory | v4 | Remembers conversation history |
 | Conversational AI | v4 | Maintains context across exchanges |
-| State Management | v4 | Tracks conversation state |
+| Persistent Storage | v5 | Saves conversation to JSON file |
+| Response Ranking | v5 | Learns best responses |
+| Topic Modeling | v5 | Identifies conversation themes |
+| Analytics | v5 | Usage statistics & insights |
+| User Feedback | v5 | Response rating system |
 
 ## 📝 Student Questions for Discussion
 
@@ -138,6 +164,7 @@ Students examine each version to understand:
 2. **Version 2:** How does emotion detection make the bot more "human"?
 3. **Version 3:** Why is fuzzy matching important for real-world AI?
 4. **Version 4:** How does conversation memory make the AI more "intelligent"? What are the limitations of this approach?
+5. **Version 5:** How do persistent storage and analytics make AI more "production-ready"? What are the privacy implications?
 
 ## 🔧 Technical Details
 

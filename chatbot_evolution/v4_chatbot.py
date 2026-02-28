@@ -25,16 +25,28 @@ class AIChatbot(SmartChatbot):
         user_input_lower = user_input.lower()
         
         # Check for references to previous conversation
-        if any(word in user_input_lower for word in ['what did you say', 'repeat', 'again', 'back to']):
+        if any(word in user_input_lower for word in ['what did you say', 'repeat', 'again', 'back to', 'what was that']):
             if self.conversation_history:
                 last_exchange = self.conversation_history[-1]
                 return f"I said: '{last_exchange['bot']}' (from {last_exchange['timestamp']})"
         
         # Check for follow-up questions
-        if any(word in user_input_lower for word in ['and', 'also', 'what about', 'tell me more']):
+        if any(word in user_input_lower for word in ['and', 'also', 'what about', 'tell me more', 'what else']):
             if len(self.conversation_history) >= 2:
                 prev_exchange = self.conversation_history[-2]
                 return f"Following up on our discussion about '{prev_exchange['user']}', let me help with that."
+        
+        # Check for clarification requests
+        if any(word in user_input_lower for word in ['what do you mean', 'explain', 'clarify', 'what are you talking about']):
+            if self.conversation_history:
+                last_exchange = self.conversation_history[-1]
+                return f"I was responding to when you said '{last_exchange['user']}'"
+        
+        # Check for topic continuation
+        if any(word in user_input_lower for word in ['continue', 'go on', 'more about that']):
+            if len(self.conversation_history) >= 3:
+                topic_exchange = self.conversation_history[-3]
+                return f"Continuing our topic about '{topic_exchange['user']}'..."
         
         # Use parent's response logic for normal cases
         return super().get_response(user_input)
